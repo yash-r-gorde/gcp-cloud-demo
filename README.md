@@ -3,7 +3,7 @@
 This is a simple static website hosted on **Google Cloud Storage** using the free student tier.
 
 ## 🔗 Live Demo
-[Click here to view the website](https://storage.googleapis.com/yashcloudstatic21/index.html)
+[Click here to view the website](https://storage.googleapis.com/yashcloudstatic21/index.html?nocache=1)
 
 ## ⚙️ Tech Stack
 - Google Cloud Platform (Cloud Storage, Static Website Hosting)

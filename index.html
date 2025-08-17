@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Rajendra Gorde</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌇</text></svg>">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 25%, #ff8c42 50%, #ff6b35 75%, #d63031 100%);
+            background-size: 400% 400%;
+            animation: sunsetFlow 20s ease infinite;
+            min-height: 100vh;
+            color: #2d1b1b;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at top, rgba(255, 107, 107, 0.1) 0%, transparent 70%),
+                radial-gradient(ellipse at bottom, rgba(255, 165, 0, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes sunsetFlow {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            33% {
+                background-position: 100% 50%;
+            }
+
+            66% {
+                background-position: 0% 100%;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 4rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 32px 64px rgba(255, 107, 107, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500, #ff8c42, #ff6b35);
+            background-size: 300% 100%;
+            animation: sunsetRipple 5s infinite;
+        }
+
+        @keyframes sunsetRipple {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500, #ff8c42, #d63031);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .title {
+            font-size: 1.6rem;
+            color: #8b4513;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sunset-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #8b4513;
+            padding: 1.2rem 2.5rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.2);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .contact-link:hover::before {
+            opacity: 1;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 48px rgba(255, 107, 107, 0.4);
+            color: white;
+        }
+
+        .email-link:hover {
+            box-shadow: 0 16px 48px rgba(255, 140, 66, 0.4);
+        }
+
+        .email-link::before {
+            background: linear-gradient(45deg, #ff8c42, #ff6b35);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            color: #8b4513;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        .sunset-icon {
+            animation: sunPulse 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(255, 165, 0, 0.4));
+            font-size: 1.3rem;
+        }
+
+        @keyframes sunPulse {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 0.8;
+            }
+        }
+
+        .learning-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 4rem;
+            box-shadow: 0 32px 64px rgba(255, 107, 107, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .learning-section::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 140, 66, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: drift 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes drift {
+
+            0%,
+            100% {
+                transform: translateX(0px) translateY(0px);
+            }
+
+            33% {
+                transform: translateX(30px) translateY(-20px);
+            }
+
+            66% {
+                transform: translateX(-20px) translateY(10px);
+            }
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500, #ff8c42);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #8b4513;
+            margin-bottom: 4rem;
+            font-size: 1.3rem;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+            font-weight: 400;
+        }
+
+        .video-grid {
+            display: grid;
+            gap: 3rem;
+            grid-template-columns: 1fr;
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 16px 48px rgba(255, 107, 107, 0.1);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 165, 0, 0.2);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .video-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500, #ff8c42);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .video-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 24px 72px rgba(255, 107, 107, 0.2);
+            border-color: rgba(255, 165, 0, 0.4);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            transition: transform 0.5s ease;
+        }
+
+        .video-card:hover .video-wrapper iframe {
+            transform: scale(1.05);
+        }
+
+        .video-info {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 248, 240, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+        }
+
+        .video-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #8b4513;
+            margin-bottom: 0.8rem;
+        }
+
+        .video-description {
+            font-size: 1rem;
+            color: #a0522d;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .contact-link:focus {
+            outline: 3px solid #ff6b6b;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .hero-section,
+            .learning-section {
+                padding: 3rem;
+            }
+
+            .name {
+                font-size: 3rem;
+            }
+
+            .title {
+                font-size: 1.3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .contact-link {
+                width: 250px;
+                justify-content: center;
+            }
+
+            .video-info {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .video-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes pageGlow {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: brightness(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
+
+        body {
+            animation: pageGlow 1s ease-out;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .hero-section,
+        .learning-section {
+            position: relative;
+        }
+
+        .hero-section::after {
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.08) 0%, transparent 70%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <h1 class="name">Yash Rajendra Gorde</h1>
+            <div class="sunset-badge">
+                <span>🌅</span>
+                <span>Hosted on Google Cloud Platform</span>
+            </div>
+            <h2 class="title">Software Developer | Cloud Enthusiast</h2>
+
+            <div class="contact-links">
+                <a href="mailto:yash.r.gorde@gmail.com" class="contact-link email-link">
+                    <span>✉️</span>
+                    <span>Email Me</span>
+                </a>
+                <a href="https://www.linkedin.com/in/yash-r-gorde" target="_blank" class="contact-link">
+                    <span>💼</span>
+                    <span>LinkedIn</span>
+                </a>
+            </div>
+
+            <div class="footer-text">
+                <span>Crafted with passion and innovation</span>
+                <span class="sunset-icon">🌇</span>
+            </div>
+        </div>
+
+        <div class="learning-section">
+            <h3 class="section-title">🎓 Learning & Growth Journey</h3>
+            <p class="section-description">
+                Continuously expanding my expertise through hands-on learning and innovative projects.
+                Building tomorrow's solutions with today's cutting-edge technologies, one sunset at a time.
+            </p>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/jpno8FSqpc8" title="Cloud Architecture & Design"
+                            allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Google Cloud Associate Cloud Engineer Course</div>
+                        <div class="video-description">Associate Cloud Engineers deploy applications, monitor
+                            operations, and manage enterprise solutions.</div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/cbcd6-m8sHg" title="Advanced Development Topics"
+                            allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="video-info">
+                        <div class="video-title">Google Cloud Digital Leader Certification Course</div>
+                        <div class="video-description">Prepare for the Google Cloud Digital Leader Certification and
+                            pass!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
